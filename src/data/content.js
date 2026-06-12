@@ -1,0 +1,160 @@
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
+
+export const icon = (slug) => `${DEVICON}/${slug}.svg`
+
+export const NAV_LINKS = [
+  { id: 'about', label: 'About', jp: '自己紹介' },
+  { id: 'stack', label: 'Tech Stack', jp: '技術' },
+  { id: 'projects', label: 'Projects', jp: '作品' },
+  { id: 'contact', label: 'Contact', jp: '連絡' },
+]
+
+export const PROFILE = {
+  name: 'Nicolas Gonzalez Alfaro',
+  role: 'Software Engineer | Full Stack & Data Analytics',
+  tagline: 'Building data-driven solutions and scalable web applications',
+  email: 'Nicolas2107CR@gmail.com',
+  location: 'Alajuela, Costa Rica',
+  linkedin: 'https://www.linkedin.com/in/nicolas-gonzalez-alfaro-6a07962a5',
+  github: 'https://github.com/n1cooo2k', // update if needed
+  bio: [
+    `Nicolas Gonzalez Alfaro — Software Engineer and BI Data Analyst based in Costa Rica, open to international relocation (Europe, USA, Canada). Systems Engineering student with 2+ years of experience at Kyndryl in IT Operations and Technical Support. Certified BI Data Analyst (Codecademy).`,
+    `Passionate about building full-stack applications and turning raw data into actionable insights. Fluent in English and Spanish. US B1/B2 visa holder.`,
+  ],
+}
+
+export const STACK = [
+  {
+    title: 'FULL STACK DEVELOPMENT',
+    jp: 'フルスタック開発',
+    accent: 'teal',
+    groups: [
+      {
+        label: 'Frontend',
+        skills: [
+          { name: 'React', slug: 'react/react-original' },
+          { name: 'JavaScript', slug: 'javascript/javascript-original' },
+          { name: 'HTML', slug: 'html5/html5-original' },
+          { name: 'CSS', slug: 'css3/css3-original' },
+          { name: 'Tailwind CSS', slug: 'tailwindcss/tailwindcss-original' },
+        ],
+      },
+      {
+        label: 'Backend',
+        skills: [
+          { name: 'Python', slug: 'python/python-original' },
+          { name: 'Node.js', slug: 'nodejs/nodejs-original' },
+        ],
+      },
+      {
+        label: 'Databases',
+        skills: [
+          { name: 'PostgreSQL', slug: 'postgresql/postgresql-original' },
+          { name: 'SQL', slug: 'azuresqldatabase/azuresqldatabase-original' },
+          { name: 'Supabase', slug: 'supabase/supabase-original' },
+        ],
+      },
+      {
+        label: 'Tools',
+        skills: [
+          { name: 'Git', slug: 'git/git-original' },
+          { name: 'GitHub', slug: 'github/github-original' },
+          { name: 'REST APIs' },
+          { name: 'Vite', slug: 'vitejs/vitejs-original' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'DATA ANALYTICS',
+    jp: 'データ分析',
+    accent: 'gold',
+    groups: [
+      {
+        label: 'Languages',
+        skills: [
+          { name: 'Python', slug: 'python/python-original' },
+          { name: 'Pandas', slug: 'pandas/pandas-original' },
+          { name: 'NumPy', slug: 'numpy/numpy-original' },
+          { name: 'SQL', slug: 'azuresqldatabase/azuresqldatabase-original' },
+        ],
+      },
+      {
+        label: 'Visualization',
+        skills: [
+          { name: 'Tableau' },
+          { name: 'Power BI' },
+          { name: 'Matplotlib', slug: 'matplotlib/matplotlib-original' },
+          { name: 'Seaborn' },
+          { name: 'Recharts' },
+        ],
+      },
+      {
+        label: 'BI Tools',
+        skills: [{ name: 'Excel' }, { name: 'PapaParse' }],
+      },
+      {
+        label: 'Platforms',
+        skills: [
+          { name: 'Supabase', slug: 'supabase/supabase-original' },
+          { name: 'ServiceNow' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'IT OPERATIONS',
+    jp: 'IT運用',
+    accent: 'mist',
+    groups: [
+      {
+        label: 'Enterprise',
+        skills: [
+          { name: 'Mainframe (z/OS)' },
+          { name: 'Control-M' },
+          { name: 'SAP' },
+          { name: 'CCNA Networking' },
+          { name: 'Technical Documentation' },
+        ],
+      },
+    ],
+  },
+]
+
+export const PROJECTS = [
+  {
+    title: 'Job Application Tracker Dashboard',
+    jp: '求人応募トラッカー',
+    description:
+      'Full-stack dashboard to track international job applications with real-time analytics. Built with React, Supabase auth, and Recharts. Features kanban-style status tracking, charts by country and timeline, and CSV export.',
+    tags: ['React', 'Supabase', 'Recharts', 'Tailwind', 'Vite'],
+    github: 'https://github.com/n1cooo2k/job-tracker',
+    demo: 'https://job-tracker-two-topaz.vercel.app/login',
+    image: '/projects/job-tracker.png',
+    art: 'kanban',
+  },
+  {
+    title: 'CSV Data Analyzer Tool',
+    jp: 'CSVデータ分析ツール',
+    description:
+      'Browser-based data analysis tool that parses any CSV file and auto-generates statistical summaries, data quality reports, and interactive visualizations. Inspired by real data analyst work in production environments.',
+    tags: ['React', 'PapaParse', 'Recharts', 'Tailwind', 'Vite'],
+    github: 'https://github.com/n1cooo2k/csv-analyzer',
+    demo: 'https://csv-analyzer-ten.vercel.app',
+    image: '/projects/csv-analyzer.png',
+    art: 'chart',
+  },
+  /*
+   * To add a new project, copy this template:
+   * {
+   *   title: 'Project Name',
+   *   jp: 'カタカナ名',
+   *   description: 'Short description of what it does.',
+   *   tags: ['React', '...'],
+   *   github: 'https://github.com/...',
+   *   demo: 'https://...',
+   *   image: '/projects/my-screenshot.png', // drop the file in public/projects/
+   *   art: 'chart' | 'kanban', // SVG fallback if image is missing
+   * },
+   */
+]

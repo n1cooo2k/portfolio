@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep ocean palette */
+  --color-ink-950: #060d1a;
+  --color-ink-900: #0a1628;
+  --color-ink-800: #0e2036;
+  --color-ink-700: #163049;
+  --color-teal-glow: #00d4aa;
+  --color-gold: #e8c372;
+  --color-mist: #9db4c8;
+  --color-paper: #e9f1f7;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-jp: "Shippori Mincho", serif;
+  --font-body: "Zen Kaku Gothic New", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-ink-900);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-teal-glow);
+  color: var(--color-ink-950);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-950);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-700);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-teal-glow);
+}
+
+/* ---- Atmosphere layers ---- */
+
+/* Seigaiha (blue ocean wave) pattern, drawn as data-URI SVG */
+.seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%2300d4aa' stroke-width='1'%3E%3Ccircle cx='0' cy='40' r='38'/%3E%3Ccircle cx='0' cy='40' r='28'/%3E%3Ccircle cx='0' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='28'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='80' cy='40' r='38'/%3E%3Ccircle cx='80' cy='40' r='28'/%3E%3Ccircle cx='80' cy='40' r='18'/%3E%3Ccircle cx='20' cy='20' r='38'/%3E%3Ccircle cx='20' cy='20' r='28'/%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='60' cy='20' r='38'/%3E%3Ccircle cx='60' cy='20' r='28'/%3E%3Ccircle cx='60' cy='20' r='18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 40px;
+}
+
+/* Subtle dot grid */
+.dot-grid {
+  background-image: radial-gradient(rgba(157, 180, 200, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Film grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ---- Components ---- */
+
+.glass-card {
+  background: rgba(233, 241, 247, 0.04);
+  border: 1px solid rgba(157, 180, 200, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card-hover {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.glass-card-hover:hover {
+  border-color: rgba(0, 212, 170, 0.45);
+  box-shadow:
+    0 0 32px rgba(0, 212, 170, 0.1),
+    0 16px 48px rgba(4, 10, 20, 0.6);
+  transform: translateY(-4px);
+}
+
+.glow-teal {
+  text-shadow: 0 0 24px rgba(0, 212, 170, 0.55);
+}
+
+.btn-primary {
+  background: var(--color-teal-glow);
+  color: var(--color-ink-950);
+  box-shadow: 0 0 24px rgba(0, 212, 170, 0.35);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, background 0.3s ease;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 44px rgba(0, 212, 170, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(232, 195, 114, 0.45);
+  color: var(--color-gold);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.btn-ghost:hover {
+  background: rgba(232, 195, 114, 0.08);
+  box-shadow: 0 0 28px rgba(232, 195, 114, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Skill pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  background: rgba(14, 32, 54, 0.7);
+  border: 1px solid rgba(157, 180, 200, 0.18);
+  color: var(--color-mist);
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.pill:hover {
+  border-color: rgba(0, 212, 170, 0.6);
+  color: var(--color-paper);
+  box-shadow: 0 0 18px rgba(0, 212, 170, 0.15);
+}
+.pill img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Form inputs */
+.input-field {
+  width: 100%;
+  background: rgba(6, 13, 26, 0.6);
+  border: 1px solid rgba(157, 180, 200, 0.2);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.input-field::placeholder {
+  color: rgba(157, 180, 200, 0.45);
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-teal-glow);
+  box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.12);
+}
+
+/* ---- Sakura petals ---- */
+.petal {
+  position: absolute;
+  top: -6%;
+  border-radius: 80% 0 80% 0;
+  background: linear-gradient(135deg, rgba(255, 192, 217, 0.85), rgba(255, 145, 185, 0.55));
+  animation:
+    petal-fall linear infinite,
+    petal-sway ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(115vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-sway {
+  from {
+    margin-left: -36px;
+  }
+  to {
+    margin-left: 36px;
+  }
+}
+
+/* Floating decorative circles */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(14px, -22px);
+  }
+}
+.drift {
+  animation: drift 9s ease-in-out infinite;
+}
+.drift-slow {
+  animation: drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal,
+  .drift,
+  .drift-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
