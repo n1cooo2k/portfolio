@@ -1,17 +1,26 @@
 import { Suspense, useRef, useState, useEffect, Component } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useGLTF, ContactShadows, Float } from '@react-three/drei'
+import { useGLTF, useAnimations, ContactShadows, Float } from '@react-three/drei'
 import * as THREE from 'three'
 import AvatarFallback from './AvatarFallback.jsx'
 
 /* ------------------------------------------------------------------ *
- * Ready Player Me avatar with a physics-style drop-in and mouse-follow.
+ * Animated 3D avatar (.glb) with a physics-style drop-in, mouse-follow,
+ * and playback of any embedded animation clips (idle / wave / gesture).
  * Falls back to the photo avatar if no URL is set or the model fails.
  * ------------------------------------------------------------------ */
 
-function RpmModel({ url, onReady }) {
-  const { scene } = useGLTF(url)
+// Prefer an idle/loop-looking clip; otherwise just play the first one.
+function pickClip(names) {
+  if (!names?.length) return null
+  const preferred = names.find((n) => /idle|loop|breath|stand|wave|greet|dance/i.test(n))
+  return preferred || names[0]
+}
+
+function AvatarModel({ url, onReady }) {
+  const { scene, animations } = useGLTF(url)
   const group = useRef()
+  const { actions, names } = useAnimations(animations, group)
   const { pointer } = useThree()
   const dropped = useRef(false)
   const t = useRef(0)
@@ -26,6 +35,15 @@ function RpmModel({ url, onReady }) {
     })
     onReady?.()
   }, [scene, onReady])
+
+  // Play the chosen animation clip on a loop, if the model has any.
+  useEffect(() => {
+    const clip = pickClip(names)
+    if (clip && actions[clip]) {
+      actions[clip].reset().fadeIn(0.4).play()
+      return () => actions[clip]?.fadeOut(0.3)
+    }
+  }, [actions, names])
 
   useFrame((_, delta) => {
     if (!group.current) return
@@ -46,8 +64,8 @@ function RpmModel({ url, onReady }) {
       else b = n1 * (p - 2.625 / d1) ** 2 + 0.984375
       group.current.position.y = START_Y + (REST_Y - START_Y) * b
       if (p >= 1) dropped.current = true
-    } else {
-      // gentle breathing bob once landed
+    } else if (!names?.length) {
+      // no baked animation → gentle breathing bob so it still feels alive
       group.current.position.y = REST_Y + Math.sin(t.current * 1.4) * 0.015
     }
 
@@ -75,7 +93,7 @@ function Scene({ url, onReady }) {
 
       <Float speed={1.2} rotationIntensity={0.15} floatIntensity={0.25}>
         <Suspense fallback={null}>
-          <RpmModel url={url} onReady={onReady} />
+          <AvatarModel url={url} onReady={onReady} />
         </Suspense>
       </Float>
 
