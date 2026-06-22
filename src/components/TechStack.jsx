@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import SectionTitle from './SectionTitle.jsx'
+import KanjiBackdrop from './KanjiBackdrop.jsx'
 import { STACK, icon } from '../data/content.js'
 
 const accentBorder = {
@@ -8,19 +9,14 @@ const accentBorder = {
   mist: 'border-t-mist/40',
 }
 
-const accentText = {
-  teal: 'text-teal-glow',
-  gold: 'text-gold',
-  mist: 'text-mist',
-}
-
 export default function TechStack() {
   return (
     <section id="stack" className="relative py-28">
       <div className="seigaiha absolute inset-0 opacity-[0.04]" />
+      <KanjiBackdrop seed={2} />
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionTitle title="TECH STACK" jp="フルスタック技術" />
+        <SectionTitle title="TECH STACK" kicker="02 — Toolkit" />
 
         <div className="grid gap-8 lg:grid-cols-3">
           {STACK.map((column, colIdx) => (
@@ -34,13 +30,10 @@ export default function TechStack() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.65, ease: 'easeOut', delay: colIdx * 0.15 }}
             >
-              <div className="mb-6 flex items-baseline justify-between gap-2">
+              <div className="mb-6">
                 <h3 className="font-display text-2xl tracking-wider text-paper">
                   {column.title}
                 </h3>
-                <span className={`font-jp text-xs tracking-[0.25em] ${accentText[column.accent]}`}>
-                  {column.jp}
-                </span>
               </div>
 
               <div className="flex flex-col gap-5">

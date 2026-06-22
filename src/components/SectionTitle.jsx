@@ -1,22 +1,24 @@
 import { motion } from 'framer-motion'
 
-/** Section heading: English display title + katakana subtitle + ink brush stroke. */
-export default function SectionTitle({ title, jp, align = 'left' }) {
+/** Section heading: display title + ink brush stroke accent (no katakana). */
+export default function SectionTitle({ title, kicker, align = 'left' }) {
   const alignCls = align === 'center' ? 'items-center text-center' : 'items-start text-left'
 
   return (
     <motion.div
-      className={`mb-12 flex flex-col gap-1 ${alignCls}`}
+      className={`mb-12 flex flex-col gap-2 ${alignCls}`}
       initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.7, ease: 'easeOut' }}
     >
+      {kicker && (
+        <span className="text-xs font-medium uppercase tracking-[0.35em] text-teal-glow/80">{kicker}</span>
+      )}
       <h2 className="font-display text-5xl tracking-wide text-paper sm:text-6xl">{title}</h2>
-      <p className="font-jp text-lg tracking-[0.35em] text-teal-glow/80">{jp}</p>
       {/* ink brush stroke */}
       <svg
-        className={`mt-3 h-3 w-44 text-gold/70 ${align === 'center' ? 'mx-auto' : ''}`}
+        className={`mt-1 h-3 w-44 text-gold/70 ${align === 'center' ? 'mx-auto' : ''}`}
         viewBox="0 0 176 12"
         fill="none"
         aria-hidden="true"

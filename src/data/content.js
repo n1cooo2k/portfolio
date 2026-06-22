@@ -3,30 +3,56 @@ const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons'
 export const icon = (slug) => `${DEVICON}/${slug}.svg`
 
 export const NAV_LINKS = [
-  { id: 'about', label: 'About', jp: '自己紹介' },
-  { id: 'stack', label: 'Tech Stack', jp: '技術' },
-  { id: 'projects', label: 'Projects', jp: '作品' },
-  { id: 'contact', label: 'Contact', jp: '連絡' },
+  { id: 'about', label: 'About' },
+  { id: 'stack', label: 'Tech Stack' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export const PROFILE = {
   name: 'Nicolas Gonzalez Alfaro',
-  role: 'Software Engineer | Full Stack & Data Analytics',
-  tagline: 'Building data-driven solutions and scalable web applications',
-  email: 'Nicolas2107CR@gmail.com',
+  role: 'Software Engineer · Data Analyst',
   location: 'Alajuela, Costa Rica',
+  email: 'Nicolas2107CR@gmail.com',
   linkedin: 'https://www.linkedin.com/in/nicolas-gonzalez-alfaro-6a07962a5',
-  github: 'https://github.com/n1cooo2k', // update if needed
+  github: 'https://github.com/n1cooo2k',
+
+  // === Ready Player Me avatar ===
+  // Create yours at https://readyplayer.me  ->  copy the .glb model URL
+  // (looks like https://models.readyplayer.me/XXXXXXXX.glb) and paste it here.
+  // While empty / unreachable, the hero falls back to your photo.
+  avatarUrl: '',
+
+  // Hero — the "why", first person, not a job description
+  hero: {
+    greeting: "Hi, I'm Nicolas",
+    headline: ['I build the bridge', 'between data and people.'],
+    why: "What pulls me in isn't the code itself — it's the moment a tangled spreadsheet turns into a clear answer, or a blank screen becomes something people actually rely on every day. I love living between raw numbers and real users, and shipping the thing that makes a decision obvious.",
+  },
+
+  // About — bio
   bio: [
-    `Nicolas Gonzalez Alfaro — Software Engineer and BI Data Analyst based in Costa Rica, open to international relocation (Europe, USA, Canada). Systems Engineering student with 2+ years of experience at Kyndryl in IT Operations and Technical Support. Certified BI Data Analyst (Codecademy).`,
-    `Passionate about building full-stack applications and turning raw data into actionable insights. Fluent in English and Spanish. US B1/B2 visa holder.`,
+    `Software Engineer and BI Data Analyst based in Costa Rica, open to international relocation (Europe, USA, Canada). Systems Engineering student with 2+ years of experience at Kyndryl in IT Operations and Technical Support. Certified BI Data Analyst (Codecademy).`,
+    `Fluent in English and Spanish. US B1/B2 visa holder. Happiest when I'm turning messy data into something useful and building full-stack apps people enjoy using.`,
   ],
 }
+
+// Ambient background kanji — meaningful characters rendered large and very faint.
+// Each: { char, romaji, meaning } — used purely as atmosphere, never as UI copy.
+export const KANJI = [
+  { char: '創', romaji: 'sō', meaning: 'to create' },
+  { char: '挑戦', romaji: 'chōsen', meaning: 'challenge' },
+  { char: '情熱', romaji: 'jōnetsu', meaning: 'passion' },
+  { char: '成長', romaji: 'seichō', meaning: 'growth' },
+  { char: '革新', romaji: 'kakushin', meaning: 'innovation' },
+  { char: '道', romaji: 'michi', meaning: 'the path' },
+  { char: '探求', romaji: 'tankyū', meaning: 'pursuit' },
+  { char: '未来', romaji: 'mirai', meaning: 'the future' },
+]
 
 export const STACK = [
   {
     title: 'FULL STACK DEVELOPMENT',
-    jp: 'フルスタック開発',
     accent: 'teal',
     groups: [
       {
@@ -67,7 +93,6 @@ export const STACK = [
   },
   {
     title: 'DATA ANALYTICS',
-    jp: 'データ分析',
     accent: 'gold',
     groups: [
       {
@@ -104,7 +129,6 @@ export const STACK = [
   },
   {
     title: 'IT OPERATIONS',
-    jp: 'IT運用',
     accent: 'mist',
     groups: [
       {
@@ -124,7 +148,6 @@ export const STACK = [
 export const PROJECTS = [
   {
     title: 'Job Application Tracker Dashboard',
-    jp: '求人応募トラッカー',
     description:
       'Full-stack dashboard to track international job applications with real-time analytics. Built with React, Supabase auth, and Recharts. Features kanban-style status tracking, charts by country and timeline, and CSV export.',
     tags: ['React', 'Supabase', 'Recharts', 'Tailwind', 'Vite'],
@@ -135,7 +158,6 @@ export const PROJECTS = [
   },
   {
     title: 'CSV Data Analyzer Tool',
-    jp: 'CSVデータ分析ツール',
     description:
       'Browser-based data analysis tool that parses any CSV file and auto-generates statistical summaries, data quality reports, and interactive visualizations. Inspired by real data analyst work in production environments.',
     tags: ['React', 'PapaParse', 'Recharts', 'Tailwind', 'Vite'],
@@ -148,7 +170,6 @@ export const PROJECTS = [
    * To add a new project, copy this template:
    * {
    *   title: 'Project Name',
-   *   jp: 'カタカナ名',
    *   description: 'Short description of what it does.',
    *   tags: ['React', '...'],
    *   github: 'https://github.com/...',

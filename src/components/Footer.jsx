@@ -7,7 +7,7 @@ export default function Footer() {
         <p className="text-sm text-mist/60">
           © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
         </p>
-        <p className="font-jp text-xs tracking-[0.4em] text-gold/50">一期一会</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-gold/50">Data into decisions</p>
         <div className="flex gap-5 text-mist/60">
           <a
             href={PROFILE.linkedin}

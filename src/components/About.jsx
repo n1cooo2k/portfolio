@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SectionTitle from './SectionTitle.jsx'
+import KanjiBackdrop from './KanjiBackdrop.jsx'
 import { PROFILE } from '../data/content.js'
 
 const contactRows = [
@@ -38,7 +39,7 @@ const contactRows = [
 ]
 
 /**
- * Profile photo with a layered Japanese-style frame.
+ * Profile photo with a layered frame.
  * Drop your photo at public/profile.jpg — until then a stylized
  * placeholder is shown automatically.
  */
@@ -73,22 +74,17 @@ function Portrait() {
               <circle cx="12" cy="8" r="4" fill="currentColor" />
               <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" fill="currentColor" />
             </svg>
-            <p className="font-jp text-sm tracking-[0.3em] text-gold/60">ニコラス</p>
             <p className="px-6 text-center text-xs text-mist/50">
               Add your photo at <code className="text-teal-glow/70">public/profile.jpg</code>
             </p>
           </div>
         )}
-        {/* bottom gradient + name strip */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-ink-950/85 to-transparent" />
-        <p className="absolute bottom-3 left-0 right-0 text-center font-jp text-xs tracking-[0.35em] text-paper/80">
-          コスタリカ発
-        </p>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-950/70 to-transparent" />
       </div>
 
-      {/* hanko-style corner seal */}
-      <div className="absolute -bottom-4 -right-4 flex h-12 w-12 rotate-3 items-center justify-center rounded-lg border-2 border-gold/60 bg-ink-950/90 font-jp text-sm text-gold shadow-lg">
-        ニコ
+      {/* monogram corner badge */}
+      <div className="absolute -bottom-4 -right-4 flex h-12 w-12 rotate-3 items-center justify-center rounded-lg border-2 border-gold/60 bg-ink-950/90 font-display text-lg tracking-tight text-gold shadow-lg">
+        NG
       </div>
     </motion.div>
   )
@@ -98,10 +94,11 @@ export default function About() {
   return (
     <section id="about" className="relative py-28">
       <div className="dot-grid absolute inset-0 opacity-20" />
+      <KanjiBackdrop seed={1} />
       <div className="absolute -right-32 top-20 h-72 w-72 rounded-full bg-teal-glow/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionTitle title="ABOUT ME" jp="自己紹介" />
+        <SectionTitle title="ABOUT ME" kicker="01 — Profile" />
 
         <div className="grid items-center gap-12 lg:grid-cols-[280px_1fr]">
           <Portrait />

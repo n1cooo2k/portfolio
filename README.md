@@ -1,16 +1,28 @@
 # Nicolas Gonzalez Alfaro — Portfolio
 
-Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, katakana section subtitles, seigaiha wave patterns, falling sakura petals, and glass-morphism cards.
+Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, seigaiha wave patterns, falling sakura petals, faint ambient kanji, and glass-morphism cards. The hero leads with a **3D avatar** (Ready Player Me) that drops in and follows the cursor.
 
-**Stack:** React 18 · Vite · Tailwind CSS v4 · Framer Motion
+**Stack:** React 18 · Vite · Tailwind CSS v4 · Framer Motion · three.js / react-three-fiber
 
 ## Sections
 
-- **Hero** — animated title with katakana, CTA buttons, floating decor
-- **About Me (自己紹介)** — bio, contact info, relocation badge
-- **Tech Stack (フルスタック技術)** — Full Stack / Data Analytics / IT Operations skill pills with devicons
-- **Projects (プロジェクト)** — card grid with tech badges and links
-- **Contact (コンタクト)** — contact buttons + demo form (UI only)
+- **Hero** — 3D avatar drop-in that presents your role chips, plus a first-person intro
+- **About Me** — bio, photo, contact info, relocation badge
+- **Tech Stack** — Full Stack / Data Analytics / IT Operations skill pills with devicons
+- **Projects** — card grid with real screenshots, tech badges, and links
+- **Contact** — contact buttons + demo form (UI only)
+
+## 3D avatar (Ready Player Me)
+
+The hero avatar is loaded from a Ready Player Me `.glb` model URL.
+
+1. Go to [readyplayer.me](https://readyplayer.me), create an avatar from a selfie (free, ~5 min).
+2. Copy your model URL — it looks like `https://models.readyplayer.me/XXXXXXXX.glb`.
+3. Paste it into `PROFILE.avatarUrl` in [`src/data/content.js`](src/data/content.js).
+
+While `avatarUrl` is empty (or if the model ever fails to load), the hero gracefully
+falls back to your photo (`public/profile.jpg`) with the same drop-in animation — so the
+page always looks complete. The three.js bundle is lazy-loaded, so first paint stays fast.
 
 ## Run locally
 
@@ -53,5 +65,7 @@ All text, skills, and projects live in [`src/data/content.js`](src/data/content.
 
 - **Add a project:** append an object to the `PROJECTS` array (a commented template is included at the bottom of the array).
 - **Update links:** fill in the `github` / `demo` fields and the `PROFILE.github` URL.
-- **Profile photo:** drop your picture at `public/profile.jpg` (portrait orientation works best — it renders in a 4:5 frame in the About section). Until the file exists, a stylized placeholder is shown.
-- **Project screenshots:** cards currently render stylized SVG placeholders (`art: 'kanban' | 'chart'`). To use real screenshots, drop images in `public/` and swap `<ProjectArt />` in `src/components/Projects.jsx` for an `<img loading="lazy" />`.
+- **3D avatar:** set `PROFILE.avatarUrl` to your Ready Player Me `.glb` URL (see section above).
+- **Profile photo:** drop your picture at `public/profile.jpg` (portrait orientation works best). Used in the About section and as the hero fallback when no 3D avatar is set.
+- **Ambient kanji:** the faint background characters live in the `KANJI` array — each has a `char` + `meaning`. Purely decorative.
+- **Project screenshots:** drop an image in `public/projects/` and set the project's `image` field. Cards fall back to a stylized SVG (`art: 'kanban' | 'chart'`) if the image is missing.

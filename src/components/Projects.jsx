@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SectionTitle from './SectionTitle.jsx'
+import KanjiBackdrop from './KanjiBackdrop.jsx'
 import { PROJECTS } from '../data/content.js'
 
 /** Stylized SVG "screenshot" placeholders until real captures are added. */
@@ -82,10 +83,11 @@ function ProjectImage({ project }) {
 export default function Projects() {
   return (
     <section id="projects" className="relative py-28">
+      <KanjiBackdrop seed={3} />
       <div className="absolute -left-32 top-32 h-72 w-72 rounded-full bg-gold/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionTitle title="PROJECTS" jp="プロジェクト" />
+        <SectionTitle title="PROJECTS" kicker="03 — Selected work" />
 
         <div className="grid gap-8 md:grid-cols-2">
           {PROJECTS.map((project, idx) => (
@@ -101,9 +103,6 @@ export default function Projects() {
                 <div className="h-full w-full transition-transform duration-500 group-hover:scale-105">
                   <ProjectImage project={project} />
                 </div>
-                <span className="absolute right-3 top-3 rounded-md bg-ink-950/70 px-2.5 py-1 font-jp text-xs tracking-[0.2em] text-gold backdrop-blur-sm">
-                  {project.jp}
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-7">

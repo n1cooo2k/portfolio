@@ -50,7 +50,7 @@ export default function Navbar() {
           <span className="font-display text-2xl tracking-widest text-paper transition-colors group-hover:text-teal-glow">
             NGA
           </span>
-          <span className="font-jp text-xs tracking-[0.3em] text-gold/70">ポートフォリオ</span>
+          <span className="text-xs uppercase tracking-[0.3em] text-gold/70">Portfolio</span>
         </a>
 
         {/* Desktop links */}
@@ -109,7 +109,6 @@ export default function Navbar() {
                 className={`block py-2 ${linkCls(link.id)}`}
                 onClick={() => setMenuOpen(false)}
               >
-                <span className="mr-3 font-jp text-xs text-gold/60">{link.jp}</span>
                 {link.label}
               </a>
             </li>

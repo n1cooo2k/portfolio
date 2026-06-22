@@ -1,0 +1,134 @@
+import { Suspense, useRef, useState, useEffect, Component } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useGLTF, ContactShadows, Float } from '@react-three/drei'
+import * as THREE from 'three'
+import AvatarFallback from './AvatarFallback.jsx'
+
+/* ------------------------------------------------------------------ *
+ * Ready Player Me avatar with a physics-style drop-in and mouse-follow.
+ * Falls back to the photo avatar if no URL is set or the model fails.
+ * ------------------------------------------------------------------ */
+
+function RpmModel({ url, onReady }) {
+  const { scene } = useGLTF(url)
+  const group = useRef()
+  const { pointer } = useThree()
+  const dropped = useRef(false)
+  const t = useRef(0)
+
+  useEffect(() => {
+    scene.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true
+        o.receiveShadow = true
+        o.frustumCulled = false
+      }
+    })
+    onReady?.()
+  }, [scene, onReady])
+
+  useFrame((_, delta) => {
+    if (!group.current) return
+    t.current += delta
+
+    // --- drop-in with a bounce (first ~1.2s) ---
+    const START_Y = 4
+    const REST_Y = 0
+    if (!dropped.current) {
+      const p = Math.min(t.current / 1.2, 1)
+      // ease-out-bounce
+      const n1 = 7.5625
+      const d1 = 2.75
+      let b
+      if (p < 1 / d1) b = n1 * p * p
+      else if (p < 2 / d1) b = n1 * (p - 1.5 / d1) ** 2 + 0.75
+      else if (p < 2.5 / d1) b = n1 * (p - 2.25 / d1) ** 2 + 0.9375
+      else b = n1 * (p - 2.625 / d1) ** 2 + 0.984375
+      group.current.position.y = START_Y + (REST_Y - START_Y) * b
+      if (p >= 1) dropped.current = true
+    } else {
+      // gentle breathing bob once landed
+      group.current.position.y = REST_Y + Math.sin(t.current * 1.4) * 0.015
+    }
+
+    // --- look toward the cursor (subtle) ---
+    const targetRotY = pointer.x * 0.5
+    const targetRotX = -pointer.y * 0.18
+    group.current.rotation.y += (targetRotY - group.current.rotation.y) * 0.06
+    group.current.rotation.x += (targetRotX - group.current.rotation.x) * 0.06
+  })
+
+  return (
+    <group ref={group}>
+      <primitive object={scene} />
+    </group>
+  )
+}
+
+function Scene({ url, onReady }) {
+  return (
+    <>
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[3, 6, 4]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
+      <directionalLight position={[-4, 2, -2]} intensity={0.5} color="#00d4aa" />
+      <pointLight position={[0, 2.4, 1.5]} intensity={0.6} color="#e8c372" />
+
+      <Float speed={1.2} rotationIntensity={0.15} floatIntensity={0.25}>
+        <Suspense fallback={null}>
+          <RpmModel url={url} onReady={onReady} />
+        </Suspense>
+      </Float>
+
+      <ContactShadows position={[0, -0.02, 0]} opacity={0.45} scale={6} blur={2.6} far={3} color="#02060d" />
+    </>
+  )
+}
+
+/** Catches GLTF load / render errors and shows the photo fallback instead. */
+class CanvasBoundary extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(err) {
+    console.warn('Avatar3D failed, using photo fallback:', err?.message)
+  }
+  render() {
+    return this.state.failed ? <AvatarFallback /> : this.props.children
+  }
+}
+
+export default function Avatar3D({ url }) {
+  const [loaded, setLoaded] = useState(false)
+
+  // No avatar configured → just use the photo (which has its own drop-in).
+  if (!url) return <AvatarFallback />
+
+  return (
+    <CanvasBoundary>
+      <div className="relative h-full w-full">
+        {/* photo placeholder shown until the model reports ready */}
+        {!loaded && (
+          <div className="absolute inset-0">
+            <AvatarFallback />
+          </div>
+        )}
+        <Canvas
+          shadows
+          dpr={[1, 2]}
+          camera={{ position: [0, 1.35, 2.6], fov: 32, near: 0.1, far: 100 }}
+          gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+          onCreated={({ camera }) => camera.lookAt(0, 1.45, 0)}
+          style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.6s ease' }}
+        >
+          <Scene url={url} onReady={() => setLoaded(true)} />
+        </Canvas>
+      </div>
+    </CanvasBoundary>
+  )
+}
+
+// Preload helper so the model starts fetching early when a URL exists.
+export function preloadAvatar(url) {
+  if (url) useGLTF.preload(url)
+}
