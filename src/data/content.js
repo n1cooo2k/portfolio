@@ -17,10 +17,13 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/nicolas-gonzalez-alfaro-6a07962a5',
   github: 'https://github.com/n1cooo2k',
 
-  // === Ready Player Me avatar ===
-  // Create yours at https://readyplayer.me  ->  copy the .glb model URL
-  // (looks like https://models.readyplayer.me/XXXXXXXX.glb) and paste it here.
-  // While empty / unreachable, the hero falls back to your photo.
+  // === 3D avatar (.glb) ===
+  // Ready Player Me shut down (Jan 2026). Use Avaturn instead:
+  //   1. Create your avatar from a selfie at https://avaturn.me (free)
+  //   2. Export / download the .glb file
+  //   3. Drop it in public/ (e.g. public/avatar.glb) and set: avatarUrl: '/avatar.glb'
+  // A hosted .glb URL also works. While empty / unreachable, the hero
+  // falls back to your photo with the same drop-in animation.
   avatarUrl: '',
 
   // Hero — the "why", first person, not a job description

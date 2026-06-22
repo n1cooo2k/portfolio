@@ -1,6 +1,6 @@
 # Nicolas Gonzalez Alfaro — Portfolio
 
-Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, seigaiha wave patterns, falling sakura petals, faint ambient kanji, and glass-morphism cards. The hero leads with a **3D avatar** (Ready Player Me) that drops in and follows the cursor.
+Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, seigaiha wave patterns, falling sakura petals, faint ambient kanji, and glass-morphism cards. The hero leads with a **3D avatar** (`.glb`) that drops in and follows the cursor.
 
 **Stack:** React 18 · Vite · Tailwind CSS v4 · Framer Motion · three.js / react-three-fiber
 
@@ -12,17 +12,24 @@ Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, s
 - **Projects** — card grid with real screenshots, tech badges, and links
 - **Contact** — contact buttons + demo form (UI only)
 
-## 3D avatar (Ready Player Me)
+## 3D avatar (.glb)
 
-The hero avatar is loaded from a Ready Player Me `.glb` model URL.
+The hero avatar is any `.glb` model — loaded from a local file in `public/` or a hosted URL.
 
-1. Go to [readyplayer.me](https://readyplayer.me), create an avatar from a selfie (free, ~5 min).
-2. Copy your model URL — it looks like `https://models.readyplayer.me/XXXXXXXX.glb`.
-3. Paste it into `PROFILE.avatarUrl` in [`src/data/content.js`](src/data/content.js).
+> **Note:** Ready Player Me shut down its public services in January 2026 (Netflix acquisition).
+> Use **[Avaturn](https://avaturn.me)** instead — it makes a realistic, rigged 3D avatar from a selfie and is free.
+
+1. Create your avatar from a selfie at [avaturn.me](https://avaturn.me) (free).
+2. Export / download the `.glb` file.
+3. Drop it in `public/` (e.g. `public/avatar.glb`) and set `PROFILE.avatarUrl: '/avatar.glb'`
+   in [`src/data/content.js`](src/data/content.js). A hosted `.glb` URL works too.
 
 While `avatarUrl` is empty (or if the model ever fails to load), the hero gracefully
 falls back to your photo (`public/profile.jpg`) with the same drop-in animation — so the
 page always looks complete. The three.js bundle is lazy-loaded, so first paint stays fast.
+
+Other options if you prefer a different style: **VRoid Studio** (free, anime/stylized — exports
+`.vrm`, convert to `.glb`) or AI image-to-3D tools like **Meshy** / **Tripo3D**.
 
 ## Run locally
 
