@@ -1,39 +1,35 @@
 # Nicolas Gonzalez Alfaro — Portfolio
 
-Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, seigaiha wave patterns, falling sakura petals, faint ambient kanji, and glass-morphism cards. The hero leads with a **3D avatar** (`.glb`) that drops in and follows the cursor.
+Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, seigaiha wave patterns, falling sakura petals, faint ambient kanji, and glass-morphism cards. The hero leads with a **looping pixel-art scene** of Nicolas in a Japanese street.
 
-**Stack:** React 18 · Vite · Tailwind CSS v4 · Framer Motion · three.js / react-three-fiber
+**Stack:** React 18 · Vite · Tailwind CSS v4 · Framer Motion
 
 ## Sections
 
-- **Hero** — 3D avatar drop-in that presents your role chips, plus a first-person intro
+- **Hero** — framed pixel-art video scene plus a first-person intro
 - **About Me** — bio, photo, contact info, relocation badge
 - **Tech Stack** — Full Stack / Data Analytics / IT Operations skill pills with devicons
 - **Projects** — card grid with real screenshots, tech badges, and links
 - **Contact** — contact buttons + demo form (UI only)
 
-## Animated 3D avatar (.glb)
+## Hero pixel scene (video)
 
-The hero avatar is any rigged, animated `.glb` model — loaded from a local file in `public/`
-or a hosted URL. Any baked animation clip (idle, wave, gesture) plays automatically on a loop.
+The hero centerpiece is a looping video in `public/hero-pixel.{webm,mp4}` rendered by
+[`PixelScene.jsx`](src/components/PixelScene.jsx) — autoplaying, muted, `playsInline`, with
+crisp pixel rendering and a retro framed look. A `hero-pixel-poster.jpg` shows instantly
+while the video loads.
 
-Make a stylized cartoon version of yourself from a selfie with **[Meshy](https://meshy.ai)**
-or **[Tripo3D](https://tripo3d.ai)** (both free tiers):
+To swap the clip, replace those files. The current clip is a **seamless boomerang**
+(forward + reverse) so it loops without a jump — useful when the source has a slow zoom or
+pan. To regenerate from a raw video (requires `ffmpeg`):
 
-1. **Image-to-3D:** upload a clear, front-facing selfie → generate the model.
-2. **Auto-rig** the character (one click).
-3. Add a **subtle looping animation** — idle / breathing / wave (avoid run/jump, it leaves frame).
-4. **Export as GLB** (with animation) and download.
-5. Drop it in `public/` (e.g. `public/avatar.glb`) and set `PROFILE.avatarUrl: '/avatar.glb'`
-   in [`src/data/content.js`](src/data/content.js). A hosted `.glb` URL works too.
-
-While `avatarUrl` is empty (or if the model ever fails to load), the hero gracefully
-falls back to your photo (`public/profile.jpg`) with the same drop-in animation — so the
-page always looks complete. The three.js bundle is lazy-loaded, so first paint stays fast.
-
-> **Note:** Ready Player Me shut down its public services in January 2026 (Netflix acquisition),
-> which is why this uses image-to-3D tools instead. Prefer anime? **VRoid Studio** (free) exports
-> `.vrm` — convert to `.glb`.
+```bash
+# keep 0–7s, boomerang, web-optimized, no audio
+ffmpeg -i raw.mp4 -filter_complex \
+  "[0:v]trim=0:7,setpts=PTS-STARTPTS,split[f][t];[t]reverse[r];[f][r]concat=n=2:v=1,format=yuv420p[v]" \
+  -map "[v]" -an -c:v libx264 -crf 20 -movflags +faststart public/hero-pixel.mp4
+ffmpeg -i public/hero-pixel.mp4 -frames:v 1 public/hero-pixel-poster.jpg
+```
 
 ## Run locally
 
@@ -76,7 +72,7 @@ All text, skills, and projects live in [`src/data/content.js`](src/data/content.
 
 - **Add a project:** append an object to the `PROJECTS` array (a commented template is included at the bottom of the array).
 - **Update links:** fill in the `github` / `demo` fields and the `PROFILE.github` URL.
-- **3D avatar:** set `PROFILE.avatarUrl` to your Ready Player Me `.glb` URL (see section above).
-- **Profile photo:** drop your picture at `public/profile.jpg` (portrait orientation works best). Used in the About section and as the hero fallback when no 3D avatar is set.
+- **Hero scene:** swap the pixel clip via `public/hero-pixel.{webm,mp4}` (see section above).
+- **Profile photo:** drop your picture at `public/profile.jpg` (portrait orientation works best). Used in the About section.
 - **Ambient kanji:** the faint background characters live in the `KANJI` array — each has a `char` + `meaning`. Purely decorative.
 - **Project screenshots:** drop an image in `public/projects/` and set the project's `image` field. Cards fall back to a stylized SVG (`art: 'kanban' | 'chart'`) if the image is missing.

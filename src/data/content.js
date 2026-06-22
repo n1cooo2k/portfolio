@@ -17,24 +17,6 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/nicolas-gonzalez-alfaro-6a07962a5',
   github: 'https://github.com/n1cooo2k',
 
-  // === Animated 3D avatar (.glb) ===
-  // Make a stylized cartoon version of yourself from a selfie:
-  //   1. Go to https://meshy.ai (or https://tripo3d.ai) — free tier
-  //   2. Image-to-3D: upload a clear front-facing selfie -> generate
-  //   3. Auto-rig, then add a subtle looping animation (idle / wave / greeting)
-  //   4. Export as GLB (with animation) and download
-  //   5. Drop it in public/ (e.g. public/avatar.glb) and set: avatarUrl: '/avatar.glb'
-  // The hero plays the baked animation automatically. A hosted .glb URL also
-  // works. While empty / unreachable, it falls back to your photo (same drop-in).
-  avatarUrl: '/avatar.glb',
-
-  // Attribution for the 3D model (Sketchfab free models are usually CC BY).
-  // Set to null if you use your own / a CC0 model.
-  avatarCredit: {
-    text: '3D robot by ndnguyen3d (CC BY) · Sketchfab',
-    href: 'https://sketchfab.com/3d-models/robot-no1-rigged-animated-9f8f0c6fc1ce4fc08e19ead884ee4b98',
-  },
-
   // Hero — the "why", first person, not a job description
   hero: {
     greeting: "Hi, I'm Nicolas",

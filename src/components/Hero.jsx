@@ -1,24 +1,13 @@
-import { lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import Sakura from './Sakura.jsx'
 import KanjiBackdrop from './KanjiBackdrop.jsx'
-import AvatarFallback from './AvatarFallback.jsx'
+import PixelScene from './PixelScene.jsx'
 import { PROFILE } from '../data/content.js'
-
-// 3D avatar is heavy (three.js) — load it lazily so first paint stays fast.
-const Avatar3D = lazy(() => import('./Avatar3D.jsx'))
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
 }
-
-// Little chips the avatar "presents" once it lands.
-const CHIPS = [
-  { label: 'Software Engineer', cls: 'top-[12%] -left-2 border-teal-glow/40 text-teal-glow', delay: 1.5 },
-  { label: 'BI Data Analyst', cls: 'top-[40%] -right-2 border-gold/40 text-gold', delay: 1.7 },
-  { label: 'Costa Rica → World', cls: 'bottom-[14%] left-2 border-mist/30 text-mist', delay: 1.9 },
-]
 
 export default function Hero() {
   const { greeting, headline, why } = PROFILE.hero
@@ -42,24 +31,9 @@ export default function Hero() {
       <Sakura count={12} />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 px-6 sm:px-8 lg:grid-cols-2 lg:gap-12">
-        {/* ---- Avatar (first thing you see) ---- */}
-        <div className="relative order-1 h-[380px] w-full min-w-0 sm:h-[460px] lg:order-none lg:h-[600px]">
-          <Suspense fallback={<AvatarFallback />}>
-            <Avatar3D url={PROFILE.avatarUrl} />
-          </Suspense>
-
-          {/* chips the avatar presents */}
-          {CHIPS.map((chip) => (
-            <motion.span
-              key={chip.label}
-              className={`absolute rounded-full border bg-ink-950/70 px-3 py-1.5 text-xs font-medium backdrop-blur-sm ${chip.cls}`}
-              initial={{ opacity: 0, scale: 0.8, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: 'easeOut', delay: chip.delay }}
-            >
-              {chip.label}
-            </motion.span>
-          ))}
+        {/* ---- Pixel scene (first thing you see) ---- */}
+        <div className="relative order-1 w-full min-w-0 lg:order-none">
+          <PixelScene />
         </div>
 
         {/* ---- Intro copy: the "why" ---- */}
