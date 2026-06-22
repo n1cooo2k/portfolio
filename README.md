@@ -12,24 +12,28 @@ Personal portfolio website with a Japanese-tech aesthetic: deep ocean palette, s
 - **Projects** — card grid with real screenshots, tech badges, and links
 - **Contact** — contact buttons + demo form (UI only)
 
-## 3D avatar (.glb)
+## Animated 3D avatar (.glb)
 
-The hero avatar is any `.glb` model — loaded from a local file in `public/` or a hosted URL.
+The hero avatar is any rigged, animated `.glb` model — loaded from a local file in `public/`
+or a hosted URL. Any baked animation clip (idle, wave, gesture) plays automatically on a loop.
 
-> **Note:** Ready Player Me shut down its public services in January 2026 (Netflix acquisition).
-> Use **[Avaturn](https://avaturn.me)** instead — it makes a realistic, rigged 3D avatar from a selfie and is free.
+Make a stylized cartoon version of yourself from a selfie with **[Meshy](https://meshy.ai)**
+or **[Tripo3D](https://tripo3d.ai)** (both free tiers):
 
-1. Create your avatar from a selfie at [avaturn.me](https://avaturn.me) (free).
-2. Export / download the `.glb` file.
-3. Drop it in `public/` (e.g. `public/avatar.glb`) and set `PROFILE.avatarUrl: '/avatar.glb'`
+1. **Image-to-3D:** upload a clear, front-facing selfie → generate the model.
+2. **Auto-rig** the character (one click).
+3. Add a **subtle looping animation** — idle / breathing / wave (avoid run/jump, it leaves frame).
+4. **Export as GLB** (with animation) and download.
+5. Drop it in `public/` (e.g. `public/avatar.glb`) and set `PROFILE.avatarUrl: '/avatar.glb'`
    in [`src/data/content.js`](src/data/content.js). A hosted `.glb` URL works too.
 
 While `avatarUrl` is empty (or if the model ever fails to load), the hero gracefully
 falls back to your photo (`public/profile.jpg`) with the same drop-in animation — so the
 page always looks complete. The three.js bundle is lazy-loaded, so first paint stays fast.
 
-Other options if you prefer a different style: **VRoid Studio** (free, anime/stylized — exports
-`.vrm`, convert to `.glb`) or AI image-to-3D tools like **Meshy** / **Tripo3D**.
+> **Note:** Ready Player Me shut down its public services in January 2026 (Netflix acquisition),
+> which is why this uses image-to-3D tools instead. Prefer anime? **VRoid Studio** (free) exports
+> `.vrm` — convert to `.glb`.
 
 ## Run locally
 
