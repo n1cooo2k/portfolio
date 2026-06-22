@@ -26,7 +26,14 @@ export const PROFILE = {
   //   5. Drop it in public/ (e.g. public/avatar.glb) and set: avatarUrl: '/avatar.glb'
   // The hero plays the baked animation automatically. A hosted .glb URL also
   // works. While empty / unreachable, it falls back to your photo (same drop-in).
-  avatarUrl: '',
+  avatarUrl: '/avatar.glb',
+
+  // Attribution for the 3D model (Sketchfab free models are usually CC BY).
+  // Set to null if you use your own / a CC0 model.
+  avatarCredit: {
+    text: '3D robot by ndnguyen3d (CC BY) · Sketchfab',
+    href: 'https://sketchfab.com/3d-models/robot-no1-rigged-animated-9f8f0c6fc1ce4fc08e19ead884ee4b98',
+  },
 
   // Hero — the "why", first person, not a job description
   hero: {

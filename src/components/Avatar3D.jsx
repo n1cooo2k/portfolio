@@ -17,10 +17,31 @@ function pickClip(names) {
   return preferred || names[0]
 }
 
+// Many ripped models bundle every motion (idle→walk→run→fly→attack) into one
+// long clip. For a calm hero we loop only the opening idle window. Set to null
+// to play the whole clip (e.g. when the model already has a clean idle).
+const IDLE_LOOP_SECONDS = 2.6
+
+// Normalize any model to a target height, centered on x/z with feet at y=0,
+// so the camera framing works regardless of the source model's scale/origin.
+const TARGET_HEIGHT = 2.4
+function fitScene(scene) {
+  const box = new THREE.Box3().setFromObject(scene)
+  const size = box.getSize(new THREE.Vector3())
+  const center = box.getCenter(new THREE.Vector3())
+  const scale = TARGET_HEIGHT / (size.y || 1)
+  scene.scale.setScalar(scale)
+  // recenter horizontally and drop feet to the ground plane
+  scene.position.x = -center.x * scale
+  scene.position.z = -center.z * scale
+  scene.position.y = -box.min.y * scale
+}
+
 function AvatarModel({ url, onReady }) {
   const { scene, animations } = useGLTF(url)
   const group = useRef()
   const { actions, names } = useAnimations(animations, group)
+  const action = useRef(null)
   const { pointer } = useThree()
   const dropped = useRef(false)
   const t = useRef(0)
@@ -33,6 +54,7 @@ function AvatarModel({ url, onReady }) {
         o.frustumCulled = false
       }
     })
+    fitScene(scene)
     onReady?.()
   }, [scene, onReady])
 
@@ -40,14 +62,22 @@ function AvatarModel({ url, onReady }) {
   useEffect(() => {
     const clip = pickClip(names)
     if (clip && actions[clip]) {
-      actions[clip].reset().fadeIn(0.4).play()
-      return () => actions[clip]?.fadeOut(0.3)
+      action.current = actions[clip].reset().fadeIn(0.4).play()
+      return () => {
+        actions[clip]?.fadeOut(0.3)
+        action.current = null
+      }
     }
   }, [actions, names])
 
   useFrame((_, delta) => {
     if (!group.current) return
     t.current += delta
+
+    // --- keep the animation inside the idle window (skip walk/run/attack) ---
+    if (action.current && IDLE_LOOP_SECONDS && action.current.time > IDLE_LOOP_SECONDS) {
+      action.current.time = action.current.time % IDLE_LOOP_SECONDS
+    }
 
     // --- drop-in with a bounce (first ~1.2s) ---
     const START_Y = 4
@@ -134,9 +164,9 @@ export default function Avatar3D({ url }) {
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: [0, 1.35, 2.6], fov: 32, near: 0.1, far: 100 }}
+          camera={{ position: [0, 1.55, 7], fov: 30, near: 0.1, far: 100 }}
           gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
-          onCreated={({ camera }) => camera.lookAt(0, 1.45, 0)}
+          onCreated={({ camera }) => camera.lookAt(0, 1.25, 0)}
           style={{ opacity: loaded ? 1 : 0, transition: 'opacity 0.6s ease' }}
         >
           <Scene url={url} onReady={() => setLoaded(true)} />

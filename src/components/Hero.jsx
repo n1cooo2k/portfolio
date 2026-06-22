@@ -43,7 +43,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 px-6 sm:px-8 lg:grid-cols-2 lg:gap-12">
         {/* ---- Avatar (first thing you see) ---- */}
-        <div className="relative order-1 h-[380px] sm:h-[460px] lg:order-none lg:h-[600px]">
+        <div className="relative order-1 h-[380px] w-full min-w-0 sm:h-[460px] lg:order-none lg:h-[600px]">
           <Suspense fallback={<AvatarFallback />}>
             <Avatar3D url={PROFILE.avatarUrl} />
           </Suspense>
@@ -64,7 +64,7 @@ export default function Hero() {
 
         {/* ---- Intro copy: the "why" ---- */}
         <motion.div
-          className="order-2 lg:order-none"
+          className="order-2 min-w-0 lg:order-none"
           initial="hidden"
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.14, delayChildren: 0.2 } } }}
@@ -75,7 +75,7 @@ export default function Hero() {
 
           <motion.h1
             variants={fadeUp}
-            className="font-display text-5xl leading-[0.95] tracking-wide text-paper sm:text-6xl md:text-7xl"
+            className="font-display text-4xl leading-[0.95] tracking-wide text-paper sm:text-6xl md:text-7xl"
           >
             {headline[0]}
             <br />

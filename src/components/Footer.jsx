@@ -4,9 +4,21 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-mist/10 py-10">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 sm:flex-row sm:justify-between sm:px-8">
-        <p className="text-sm text-mist/60">
-          © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
-        </p>
+        <div className="text-center sm:text-left">
+          <p className="text-sm text-mist/60">
+            © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+          </p>
+          {PROFILE.avatarCredit && (
+            <a
+              href={PROFILE.avatarCredit.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] text-mist/35 transition-colors hover:text-mist/60"
+            >
+              {PROFILE.avatarCredit.text}
+            </a>
+          )}
+        </div>
         <p className="text-xs uppercase tracking-[0.3em] text-gold/50">Data into decisions</p>
         <div className="flex gap-5 text-mist/60">
           <a
